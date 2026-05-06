@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>document</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    overflow:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, sans-serif;
+    background:linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+    background-size:400% 400%;
+    animation:bg 10s ease infinite;
+    padding:20px;
+}
+
+@keyframes bg{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+.container{
+    text-align:center;
+    color:white;
+    width:100%;
+}
+
+.title{
+    font-size:55px;
+    text-shadow:0 0 20px rgba(255,255,255,0.8);
+    animation:fadeDown 2s ease;
+}
+
+.subtitle{
+    margin-top:15px;
+    font-size:24px;
+    animation:fadeUp 2s ease;
+}
+
+button{
+    margin-top:40px;
+    padding:15px 35px;
+    border:none;
+    border-radius:40px;
+    background:white;
+    color:#e91e63;
+    font-size:20px;
+    cursor:pointer;
+    transition:0.3s;
+    box-shadow:0 0 20px rgba(255,255,255,0.5);
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+.message{
+    display:none;
+    width:90%;
+    max-width:800px;
+    height:80vh;
+    padding:30px;
+    border-radius:30px;
+    background:rgba(255,255,255,0.15);
+    backdrop-filter:blur(10px);
+    color:white;
+    text-align:center;
+    line-height:1.9;
+    font-size:20px;
+    overflow:hidden;
+    box-shadow:0 0 30px rgba(255,255,255,0.4);
+    position:relative;
+}
+
+.messageContent{
+    animation:scrollText 10s linear forwards;
+}
+
+@keyframes scrollText{
+    0%{
+        transform:translateY(30%);
+    }
+    100%{
+        transform:translateY(-100%);
+    }
+}
+
+@keyframes fadeDown{
+    from{
+        opacity:0;
+        transform:translateY(-50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes fadeUp{
+    from{
+        opacity:0;
+        transform:translateY(50px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.heart{
+    position:absolute;
+    color:white;
+    animation:float 6s linear infinite;
+}
+
+@keyframes float{
+    0%{
+        transform:translateY(100vh) scale(0.5);
+        opacity:0;
+    }
+    50%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-100vh) scale(1.5);
+        opacity:0;
+    }
+}
+
+/* 📱 Утасны хэмжээ */
+@media(max-width:768px){
+
+    .title{
+        font-size:34px;
+    }
+
+    .subtitle{
+        font-size:18px;
+    }
+
+    button{
+        font-size:16px;
+        padding:12px 25px;
+    }
+
+    .message{
+        width:95%;
+        height:75vh;
+        padding:20px;
+        font-size:18px;
+        line-height:1.7;
+    }
+
+    .messageContent{
+        animation:scrollText 5s linear forwards;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="home">
+
+    <h1 class="title">💖 Багш нартаа баярлалаа 💖</h1>
+
+    <p class="subtitle">
+        Та бүхний хөдөлмөр бидний ирээдүйг гэрэлтүүлдэг ✨
+    </p>
+
+    <button onclick="openMessage()">
+        💌 Сэтгэлийн үг унших уу?
+    </button>
+
+</div>
+
+<div class="message" id="messageBox">
+
+    <div class="messageContent">
+
+        ❤️ Эрхэм хүндэт багш нартаа ❤️ <br><br>
+
+        Дүрмийн хичээл заасан Болдбаатар багшдаа баярлалаа ✨ <br><br>
+
+        Жолооны Сүхээ багшдаа зөндөө баярлалаа.  
+        Юу ч мэдэхгүй байхаас төгсөх хүртэл бүх зүйлийг зааж өгсөнд 🌸 <br><br>
+
+        Үргэлж инээдээрээ угтаж,  
+        мэдэхгүй зүйлийг сургадаг Бааска багшдаа баярлалаа ✨<br><br>
+
+        Үргэлж зөвлөж байдаг  
+        Шувуу багш, Баярмаа багшдаа зөндөө баярлалаа 💖<br><br>
+
+        Араас байнга санаа тавьж,  
+        юу нь болж байна, аль нь болохгүй байна гэж асууж байдаг  
+        Мийгаа багш болон Отгоо багшдаа баярлалаа 💖 <br><br>
+        Жавхаа багш болон Хишгээ багшдаа шалгалтанд машинаараа оруулж дагадагт баярлалаа 💖 <br><br>
+
+        Та бүхэндээ аз жаргал, эрүүл энх,  
+        сайн сайхан бүхнийг хүсэн ерөөе 🌸💖
+
+    </div>
+
+</div>
+
+<script>
+
+function openMessage(){
+
+    document.getElementById("home").style.display = "none";
+
+    document.getElementById("messageBox").style.display = "block";
+
+    const text = document.querySelector(".messageContent");
+
+    text.addEventListener("animationend", () => {
+
+        text.style.animation = "none";
+        text.style.transform = "translateY(0)";
+        text.style.fontSize = "16px";
+
+    });
+}
+
+function createHeart(){
+
+    const heart = document.createElement("div");
+
+    heart.classList.add("heart");
+
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random()*100 + "vw";
+
+    heart.style.fontSize = (Math.random()*20 + 15) + "px";
+
+    heart.style.animationDuration = (Math.random()*3 + 3) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(()=>{
+        heart.remove();
+    },6000);
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
